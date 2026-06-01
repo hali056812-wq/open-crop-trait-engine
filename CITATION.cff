@@ -7,5 +7,5 @@ authors:
 version: "0.1.0"
 date-released: "2026-05-31"
 license: "MIT"
-repository-code: "https://github.com/REPLACE_WITH_USERNAME/open-crop-trait-engine"
+repository-code: "https://github.com/hali056812-wq/open-crop-trait-engine"
 abstract: "A transparent crop-trait prediction engine for estimating chlorophyll, nitrogen risk, and photosynthetic capacity from red-edge reflectance."

@@ -6,7 +6,7 @@ importance.
 
 ## Repository URL
 
-Add the public GitHub URL after publishing.
+https://github.com/hali056812-wq/open-crop-trait-engine
 
 ## Role
 

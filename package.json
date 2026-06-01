@@ -41,6 +41,14 @@
   ],
   "author": "Hassan Ali",
   "license": "MIT",
+  "homepage": "https://github.com/hali056812-wq/open-crop-trait-engine#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hali056812-wq/open-crop-trait-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hali056812-wq/open-crop-trait-engine/issues"
+  },
   "engines": {
     "node": ">=20"
   }
