@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Open Crop Trait Engine public demo for estimating crop traits from red-edge reflectance."
+    >
+    <title>Open Crop Trait Engine</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Public research demo</p>
+        <h1>Open Crop Trait Engine</h1>
+        <p class="lede">
+          Estimate chlorophyll, nitrogen risk, and photosynthetic capacity from
+          Sentinel-2-style red, red-edge, and near-infrared reflectance values.
+        </p>
+      </div>
+      <nav aria-label="Project links">
+        <a href="https://github.com/hali056812-wq/open-crop-trait-engine">GitHub</a>
+        <a href="https://github.com/hali056812-wq/open-crop-trait-engine/blob/main/docs/methodology.md">Methodology</a>
+        <a href="https://github.com/hali056812-wq/open-crop-trait-engine/blob/main/docs/model-card.md">Model card</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="tool-grid" aria-label="Crop trait predictor">
+        <form id="predictForm" class="panel controls">
+          <div class="panel-heading">
+            <h2>Predict Traits</h2>
+            <p>Reflectance inputs should be normalized from 0 to 1.</p>
+          </div>
+
+          <label>
+            Crop
+            <select id="cropType" name="cropType" aria-label="Crop type"></select>
+          </label>
+
+          <div class="field-grid">
+            <label>
+              Red B04
+              <input name="redMean" type="number" min="0" max="1" step="0.001" value="0.05">
+            </label>
+            <label>
+              Red-edge B05
+              <input name="redEdgeMean" type="number" min="0" max="1" step="0.001" value="0.15">
+            </label>
+            <label>
+              NIR B08
+              <input name="nirMean" type="number" min="0" max="1" step="0.001" value="0.40">
+            </label>
+            <label>
+              NDRE slope
+              <input name="ndreSlope" type="number" step="0.001" value="0">
+            </label>
+          </div>
+
+          <p id="formError" class="error" role="alert"></p>
+          <button type="submit">Run Prediction</button>
+        </form>
+
+        <section class="panel results" aria-live="polite">
+          <div class="panel-heading">
+            <h2>Result</h2>
+            <p>Derived estimates are lower confidence than chlorophyll.</p>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric">
+              <span>Chlorophyll</span>
+              <strong id="chlorophyll">-</strong>
+            </div>
+            <div class="metric">
+              <span>Nitrogen %</span>
+              <strong id="nitrogen">-</strong>
+            </div>
+            <div class="metric">
+              <span>Vmax</span>
+              <strong id="vmax">-</strong>
+            </div>
+            <div class="metric">
+              <span>Risk</span>
+              <strong id="risk" class="risk-low">-</strong>
+            </div>
+            <div class="metric">
+              <span>NDVI</span>
+              <strong id="ndvi">-</strong>
+            </div>
+            <div class="metric">
+              <span>NDRE</span>
+              <strong id="ndre">-</strong>
+            </div>
+          </div>
+
+          <h3>Warnings</h3>
+          <ul id="warnings"></ul>
+        </section>
+      </section>
+
+      <section class="detail-grid">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Active Model Weights</h2>
+            <p>The demo reads the same public weights used by the package.</p>
+          </div>
+          <dl class="weights">
+            <div>
+              <dt>Slope</dt>
+              <dd id="modelSlope">-</dd>
+            </div>
+            <div>
+              <dt>Intercept</dt>
+              <dd id="modelIntercept">-</dd>
+            </div>
+            <div>
+              <dt>R2</dt>
+              <dd id="modelR2">-</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel json-panel">
+          <div class="panel-heading row">
+            <div>
+              <h2>JSON Output</h2>
+              <p>Copy this into tests, issues, or notebooks.</p>
+            </div>
+            <button id="copyJson" type="button" class="secondary">Copy JSON</button>
+          </div>
+          <pre id="jsonOutput">{}</pre>
+        </section>
+      </section>
+
+      <section class="notes">
+        <p>
+          This is not a substitute for tissue testing, agronomist review, or
+          field validation. It is an auditable open baseline for research and
+          education.
+        </p>
+      </section>
+    </main>
+
+    <script src="./demo.js" type="module"></script>
+  </body>
+</html>

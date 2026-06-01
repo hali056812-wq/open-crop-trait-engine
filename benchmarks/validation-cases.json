@@ -1,0 +1,166 @@
+{
+  "metadata": {
+    "name": "Open Crop Trait Engine synthetic regression fixture",
+    "version": "0.1.0",
+    "description": "Deterministic benchmark cases for verifying public API behavior across supported crops.",
+    "source": "Generated from the public model weights and hand-picked Sentinel-2-style reflectance examples.",
+    "importantLimit": "This fixture is a regression benchmark, not independent agronomic field validation."
+  },
+  "tolerances": {
+    "chlorophyllContent": 0.05,
+    "nitrogenMassPercent": 0.005,
+    "vmax": 0.05,
+    "ndvi": 0.00005,
+    "ndre": 0.00005,
+    "modelConfidence": 0.0005
+  },
+  "cases": [
+    {
+      "id": "corn-stressed",
+      "description": "Corn example with elevated nitrogen deficiency risk.",
+      "input": {
+        "cropType": "Corn",
+        "redMean": 0.05,
+        "redEdgeMean": 0.15,
+        "nirMean": 0.4,
+        "ndreSlope": 0
+      },
+      "expected": {
+        "cropType": "Corn",
+        "chlorophyllContent": 31.9,
+        "nitrogenMassPercent": 2.6,
+        "vmax": 47.9,
+        "nitrogenRisk": "HIGH",
+        "modelConfidence": {
+          "chlorophyll": 0.769,
+          "nitrogen": 0.69,
+          "vmax": 0.4
+        },
+        "warnings": [
+          "Corn nitrogen deficiency risk is elevated."
+        ],
+        "indices": {
+          "ndvi": 0.7778,
+          "ndre": 0.4545
+        }
+      }
+    },
+    {
+      "id": "corn-high-red-edge",
+      "description": "Corn example that should trigger critical nitrogen risk and decline warning.",
+      "input": {
+        "cropType": "Corn",
+        "redMean": 0.08,
+        "redEdgeMean": 0.19,
+        "nirMean": 0.38,
+        "ndreSlope": -0.015
+      },
+      "expected": {
+        "cropType": "Corn",
+        "chlorophyllContent": 17.1,
+        "nitrogenMassPercent": 1.86,
+        "vmax": 25.7,
+        "nitrogenRisk": "CRITICAL",
+        "modelConfidence": {
+          "chlorophyll": 0.769,
+          "nitrogen": 0.69,
+          "vmax": 0.4
+        },
+        "warnings": [
+          "Rapid Corn health decline signal from negative NDRE slope.",
+          "Corn nitrogen deficiency risk is elevated."
+        ],
+        "indices": {
+          "ndvi": 0.6522,
+          "ndre": 0.3333
+        }
+      }
+    },
+    {
+      "id": "soybean-moderate",
+      "description": "Soybean example with low nitrogen risk.",
+      "input": {
+        "cropType": "Soybean",
+        "redMean": 0.04,
+        "redEdgeMean": 0.14,
+        "nirMean": 0.42,
+        "ndreSlope": 0.004
+      },
+      "expected": {
+        "cropType": "Soybean",
+        "chlorophyllContent": 47.9,
+        "nitrogenMassPercent": 4.07,
+        "vmax": 76.6,
+        "nitrogenRisk": "LOW",
+        "modelConfidence": {
+          "chlorophyll": 0.813,
+          "nitrogen": 0.69,
+          "vmax": 0.4
+        },
+        "warnings": [],
+        "indices": {
+          "ndvi": 0.8261,
+          "ndre": 0.5
+        }
+      }
+    },
+    {
+      "id": "wheat-early-warning",
+      "description": "Wheat example with a negative NDRE slope warning.",
+      "input": {
+        "cropType": "Wheat",
+        "redMean": 0.06,
+        "redEdgeMean": 0.12,
+        "nirMean": 0.35,
+        "ndreSlope": -0.02
+      },
+      "expected": {
+        "cropType": "Wheat",
+        "chlorophyllContent": 45.2,
+        "nitrogenMassPercent": 2.83,
+        "vmax": 58.7,
+        "nitrogenRisk": "MEDIUM",
+        "modelConfidence": {
+          "chlorophyll": 0.773,
+          "nitrogen": 0.69,
+          "vmax": 0.4
+        },
+        "warnings": [
+          "Rapid Wheat health decline signal from negative NDRE slope."
+        ],
+        "indices": {
+          "ndvi": 0.7073,
+          "ndre": 0.4894
+        }
+      }
+    },
+    {
+      "id": "wheat-healthy",
+      "description": "Wheat example with stronger vegetation indices and no warning.",
+      "input": {
+        "cropType": "Wheat",
+        "redMean": 0.035,
+        "redEdgeMean": 0.09,
+        "nirMean": 0.44,
+        "ndreSlope": 0.002
+      },
+      "expected": {
+        "cropType": "Wheat",
+        "chlorophyllContent": 54.4,
+        "nitrogenMassPercent": 3.25,
+        "vmax": 70.7,
+        "nitrogenRisk": "MEDIUM",
+        "modelConfidence": {
+          "chlorophyll": 0.773,
+          "nitrogen": 0.69,
+          "vmax": 0.4
+        },
+        "warnings": [],
+        "indices": {
+          "ndvi": 0.8526,
+          "ndre": 0.6604
+        }
+      }
+    }
+  ]
+}

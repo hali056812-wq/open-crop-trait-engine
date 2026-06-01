@@ -1,5 +1,8 @@
 # Open Crop Trait Engine
 
+[![CI](https://github.com/hali056812-wq/open-crop-trait-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/hali056812-wq/open-crop-trait-engine/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 Open Crop Trait Engine is a small, auditable crop-trait prediction library for
 estimating chlorophyll, nitrogen risk, and photosynthetic capacity from
 red-edge reflectance. It is designed for students, researchers, and builders
@@ -11,6 +14,10 @@ band inputs:
 - Red reflectance, B04
 - Red-edge reflectance, B05 at approximately 705 nm
 - Near-infrared reflectance, B08
+
+Try the browser demo:
+
+- https://hali056812-wq.github.io/open-crop-trait-engine/
 
 ## Why This Exists
 
@@ -39,6 +46,7 @@ For local development:
 npm install
 npm test
 npm run demo
+npm run benchmark
 ```
 
 The package has no runtime npm dependencies.
@@ -102,6 +110,7 @@ Read:
 
 - `docs/methodology.md`
 - `docs/model-card.md`
+- `docs/validation.md`
 - `docs/openai-codex-oss-application.md`
 
 ## Public API
@@ -129,6 +138,19 @@ Supported crops:
 - Soybean
 - Wheat
 
+## Benchmark
+
+```bash
+npm run benchmark
+```
+
+The benchmark uses synthetic regression cases in
+`benchmarks/validation-cases.json`. It verifies deterministic behavior across
+crops, risk levels, vegetation indices, confidence values, and warnings.
+
+This benchmark is not independent field validation. The next scientific goal is
+to add licensed public validation data.
+
 ## Boundaries
 
 This repository deliberately excludes:
@@ -146,7 +168,7 @@ This repository deliberately excludes:
 - Add confidence intervals by crop and growth stage
 - Add more crop types after calibration review
 - Add optional Python package interface
-- Add browser demo with synthetic example data only
+- Publish npm package after API review
 
 ## License
 

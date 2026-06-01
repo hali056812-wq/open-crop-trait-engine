@@ -9,7 +9,9 @@ Before making the repository public:
 - Confirm raw datasets are excluded unless redistribution rights are clear.
 - Run `npm test`.
 - Run `npm run demo`.
-- Replace the placeholder GitHub URL in `CITATION.cff` after publishing.
+- Run `npm run benchmark`.
+- Run `npm run check:public`.
+- Confirm the GitHub Pages demo loads.
 - Create the first GitHub issue for validation datasets.
 - Create the second GitHub issue for confidence intervals.
 

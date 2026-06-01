@@ -15,18 +15,23 @@
     }
   },
   "files": [
+    "bin",
+    "benchmarks",
     "src",
     "models",
     "docs",
     "examples",
+    "scripts",
     "LICENSE",
     "README.md"
   ],
   "scripts": {
     "test": "node --test",
+    "benchmark": "node scripts/run_benchmark.js",
+    "check:public": "node scripts/check_public_assets.js",
     "demo": "node examples/predict.js",
     "cli": "node bin/open-crop-trait.js --crop Corn --red 0.05 --red-edge 0.15 --nir 0.4",
-    "verify": "npm test && npm run demo"
+    "verify": "npm test && npm run benchmark && npm run check:public && npm run demo"
   },
   "keywords": [
     "agriculture",
