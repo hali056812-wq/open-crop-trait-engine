@@ -153,13 +153,13 @@ to add licensed public validation data.
 
 ## Boundaries
 
-This repository deliberately excludes:
+This repository is scoped to the public research engine. It deliberately
+excludes:
 
 - Private field boundaries
-- Live satellite service credentials
-- Firebase/Android app configuration
+- Service credentials and deployment configuration
 - User or tester data
-- Production deployment URLs
+- Production URLs
 - Raw datasets whose redistribution terms have not been confirmed
 
 ## Roadmap

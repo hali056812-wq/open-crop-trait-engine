@@ -3,7 +3,7 @@
 Before making the repository public:
 
 - Confirm no `.env` files are present.
-- Confirm no Firebase, Android signing, Sentinel, Copernicus, Google, or OpenAI
+- Confirm no signing material, Sentinel, Copernicus, Google, or OpenAI
   credentials are present.
 - Confirm no private field boundaries or tester data are present.
 - Confirm raw datasets are excluded unless redistribution rights are clear.

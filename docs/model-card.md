@@ -43,8 +43,8 @@ be numeric reflectance values in the 0..1 range.
 ## Calibration Data
 
 The current release uses synthetic PROSAIL simulations and transparent
-linear-regression weights. Raw private field boundaries, live satellite service
-credentials, and unpublished lab data are not included.
+linear-regression weights. Private field records, service credentials, and
+unpublished datasets are not included.
 
 ## Known Weaknesses
 

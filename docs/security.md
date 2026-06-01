@@ -6,11 +6,11 @@ It does not include:
 
 - API keys
 - Sentinel/Copernicus credentials
-- Firebase configuration
-- Android signing material
+- Platform configuration
+- Signing material
 - Private field boundaries
 - User accounts or tester data
-- Production deployment URLs
+- Production URLs
 
 If you find a credential or private data artifact in this repository, open a
 private security report or contact the maintainer directly before disclosure.

@@ -17,8 +17,7 @@ Primary maintainer.
 Open Crop Trait Engine is an open-source crop-trait prediction library that
 turns red-edge reflectance into inspectable chlorophyll, nitrogen-risk, and
 photosynthetic-capacity signals. It gives students and researchers a transparent
-baseline for agricultural remote-sensing work without exposing private field
-data or production credentials.
+baseline for agricultural remote-sensing work with a clean public scope.
 
 The repository is structured as a maintainable public project instead of a
 code dump:
@@ -39,6 +38,7 @@ checks, and conversion of validation notebooks into reproducible examples.
 
 ## Anything Else
 
-The project was separated from a private crop-monitoring app so the public can
-review the science engine without receiving credentials, user data, private
-field geometry, or deployment internals.
+I am a student maintainer building an open, inspectable baseline for crop-trait
+modeling. Support would help me improve validation, documentation, release
+quality, and contributor workflows while keeping the project free and accessible
+to other students and researchers.
