@@ -7,7 +7,8 @@ Open Crop Trait Engine, v0.1.0
 ## Intended Use
 
 Estimate crop trait signals from red-edge reflectance for educational,
-research, prototyping, and open-science use.
+research, prototyping, open-science, and sustainability-focused crop monitoring
+use.
 
 ## Out-of-Scope Use
 
@@ -58,7 +59,9 @@ confidence than chlorophyll.
 
 This project is intentionally transparent. The goal is to make crop-trait
 prediction inspectable rather than hide agricultural decision logic behind a
-black-box score.
+black-box score. The environmental motivation is to support earlier crop-stress
+awareness and more targeted interventions as validation improves, while being
+clear that this release is not a substitute for field expertise or lab testing.
 
 ## Maintenance Plan
 

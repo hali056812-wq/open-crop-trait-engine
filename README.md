@@ -6,7 +6,8 @@
 Open Crop Trait Engine is a small, auditable crop-trait prediction library for
 estimating chlorophyll, nitrogen risk, and photosynthetic capacity from
 red-edge reflectance. It is designed for students, researchers, and builders
-who want a transparent alternative to black-box crop health scores.
+who want a transparent alternative to black-box crop health scores and a more
+accessible path toward sustainable crop monitoring.
 
 The current release supports corn, soybean, and wheat. It uses Sentinel-2-style
 band inputs:
@@ -21,8 +22,14 @@ Try the browser demo:
 
 ## Why This Exists
 
-Most crop dashboards show a vegetation index and stop there. This project turns
-basic reflectance inputs into explicit trait estimates with:
+Farmers are being asked to grow more food while dealing with higher input costs,
+weather stress, soil pressure, and environmental concerns like fertilizer
+runoff. Better crop monitoring should not only belong to large companies with
+closed systems. This project is a student-built open baseline for turning
+satellite-style reflectance into inspectable crop-trait signals.
+
+Most crop dashboards show a vegetation index and stop there. Open Crop Trait
+Engine turns basic reflectance inputs into explicit trait estimates with:
 
 - A documented model equation
 - Published model weights
@@ -32,7 +39,9 @@ basic reflectance inputs into explicit trait estimates with:
 
 This is not a replacement for lab tissue testing or agronomist judgment. It is
 an open research implementation meant to make crop-trait reasoning easier to
-inspect, critique, and improve.
+inspect, critique, and improve. The long-term purpose is practical and
+environmental: help people catch crop stress earlier, target interventions more
+carefully, and reduce avoidable waste as the model becomes better validated.
 
 ## Install
 
