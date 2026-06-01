@@ -1,0 +1,47 @@
+{
+  "name": "open-crop-trait-engine",
+  "version": "0.1.0",
+  "description": "Open crop trait prediction engine for estimating chlorophyll, nitrogen risk, and photosynthetic capacity from red-edge reflectance.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "bin": {
+    "open-crop-trait": "./bin/open-crop-trait.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "models",
+    "docs",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/predict.js",
+    "cli": "node bin/open-crop-trait.js --crop Corn --red 0.05 --red-edge 0.15 --nir 0.4",
+    "verify": "npm test && npm run demo"
+  },
+  "keywords": [
+    "agriculture",
+    "remote-sensing",
+    "crop-model",
+    "sentinel-2",
+    "red-edge",
+    "chlorophyll",
+    "nitrogen",
+    "prosail",
+    "open-science"
+  ],
+  "author": "Hassan Ali",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

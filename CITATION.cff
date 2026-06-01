@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: "Open Crop Trait Engine"
+authors:
+  - family-names: "Ali"
+    given-names: "Hassan"
+version: "0.1.0"
+date-released: "2026-05-31"
+license: "MIT"
+repository-code: "https://github.com/REPLACE_WITH_USERNAME/open-crop-trait-engine"
+abstract: "A transparent crop-trait prediction engine for estimating chlorophyll, nitrogen risk, and photosynthetic capacity from red-edge reflectance."
